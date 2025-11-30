@@ -17,7 +17,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument(
     "--no-cuda", action="store_true", default=False, help="Disables CUDA training."
 )
-parser.add_argument("--seed", type=int, default=10, help="Random seed.")
+
 parser.add_argument(
     "--dataset",
     type=str,
@@ -25,6 +25,7 @@ parser.add_argument(
     help="Dataset",
     choices=["AIDS", "MUTAG", "NCI1", "COLLAB", "bitcoin", "Fingerprint", "PROTEINS"],
 )
+parser.add_argument("--seed", type=int, default=10, help="Random seed.")
 parser.add_argument("--num_hidden", type=int, default=64)
 parser.add_argument("--epoch", type=int, default=150)
 parser.add_argument("--batch_size", type=int, default=64)
@@ -32,6 +33,7 @@ parser.add_argument("--learning_rate", type=float, default=0.005)
 parser.add_argument(
     "--split_ratio", default=0.8, type=float, help="train/test split ratio"
 )
+
 # Backdoor settings
 parser.add_argument(
     "--model",
@@ -408,3 +410,5 @@ for epoch in range(1, args.un_epoch + 1):
     f.write("{},{},{},{}\n".format(epoch, loss, test_acc, backdoor_test_acc))
 
 f.close()
+
+
